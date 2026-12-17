@@ -1407,7 +1407,7 @@ async function uploadToGitHub(f, token){
     r.onload = ()=>res(String(r.result).split(',')[1]);
     r.onerror = rej; r.readAsDataURL(f);
   });
-  const resp = await fetch('https://api.github.com/repos/chacha931015/jystudio/contents/media/'+name, {
+  const resp = await fetch('https://api.github.com/repos/vanta00/jystudio/contents/media/'+name, {
     method:'PUT',
     headers:{ Authorization:'Bearer '+token, Accept:'application/vnd.github+json' },
     body: JSON.stringify({ message:'포트폴리오 미디어 업로드: '+f.name, content:b64 })
